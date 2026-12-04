@@ -4,7 +4,7 @@ function cb_site($key = null)
 {
     static $site = null;
     if ($site === null) {
-        $site = require __DIR__ . '/site.php';
+        $site = function_exists('cb_cms_load_site') ? cb_cms_load_site() : require __DIR__ . '/site.php';
     }
     return $key === null ? $site : $site[$key];
 }
@@ -102,7 +102,7 @@ function cb_projects($include_drafts = false)
 {
     static $projects = null;
     if ($projects === null) {
-        $projects = require __DIR__ . '/projects.php';
+        $projects = function_exists('cb_cms_load_projects') ? cb_cms_load_projects() : require __DIR__ . '/projects.php';
     }
     if ($include_drafts) {
         return $projects;
