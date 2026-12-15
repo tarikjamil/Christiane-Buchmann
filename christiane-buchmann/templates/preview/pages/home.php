@@ -7,8 +7,9 @@ $panels = array(
         'kind' => 'intro',
         'kicker' => 'Director of Photography · BVK',
         'title' => 'Christiane\nBuchmann',
-        'copy' => $site['quote'],
+        'copy' => $site['home_tagline'],
         'cta' => array('Enter', cb_preview_url('portfolio'), 'Explore'),
+        'cta_secondary' => array('Featured Work', '#featured-work', 'View'),
         'image' => null,
         'video' => $site['hero_video'],
     ),
@@ -17,35 +18,26 @@ $panels = array(
         'kind' => 'story',
         'kicker' => 'About',
         'title' => "Stories\nthat change\nthe *frame*",
-        'copy' => 'Hamburg & Frankfurt. Narrative, music video, commercial, documentary.',
+        'copy' => $site['about_teaser'],
         'cta' => array('About', cb_preview_url('about')),
         'image' => 'images/about-me_retouched.jpg',
     ),
     array(
-        'id' => 'narrative',
+        'id' => 'fiction',
         'kind' => 'work',
-        'kicker' => 'Narrative',
-        'title' => 'Features\n& series',
-        'copy' => 'Atmospheres built for character, conflict, and quiet tension.',
-        'cta' => array('View narrative', cb_preview_url('portfolio') . '#narrative'),
+        'kicker' => 'Fiction',
+        'title' => 'Features\n& films',
+        'copy' => $site['categories']['fiction']['statement'],
+        'cta' => array('View fiction', cb_preview_url('portfolio') . '#fiction'),
         'image' => 'images/Feature-bearbeitet.jpg',
     ),
     array(
-        'id' => 'music',
+        'id' => 'series',
         'kind' => 'work',
-        'kicker' => 'Music video',
-        'title' => 'Rhythm\n& image',
-        'copy' => 'Camera as instrument — cut to the pulse.',
-        'cta' => array('View music', cb_preview_url('portfolio') . '#music-video'),
-        'image' => 'images/aboutpage.jpg',
-    ),
-    array(
-        'id' => 'commercial',
-        'kind' => 'work',
-        'kicker' => 'Commercial',
-        'title' => 'Brand\n& craft',
-        'copy' => 'Precision lighting for products that need to feel lived-in.',
-        'cta' => array('View commercial', cb_preview_url('portfolio') . '#commercial'),
+        'kicker' => 'Series',
+        'title' => 'Series\n& episodes',
+        'copy' => $site['categories']['series']['statement'],
+        'cta' => array('View series', cb_preview_url('portfolio') . '#series'),
         'image' => 'images/whatido.jpg',
     ),
     array(
@@ -53,13 +45,21 @@ $panels = array(
         'kind' => 'work',
         'kicker' => 'Documentary',
         'title' => 'Presence\n& truth',
-        'copy' => 'Observational frames that leave room for people.',
+        'copy' => $site['categories']['documentary']['statement'],
         'cta' => array('View documentary', cb_preview_url('portfolio') . '#documentary'),
         'image' => 'images/Documentaries-bearbeitet.jpg',
     ),
+    array(
+        'id' => 'music',
+        'kind' => 'work',
+        'kicker' => 'Music Videos',
+        'title' => 'Rhythm\n& image',
+        'copy' => $site['categories']['music-video']['statement'],
+        'cta' => array('View music', cb_preview_url('portfolio') . '#music-video'),
+        'image' => 'images/aboutpage.jpg',
+    ),
 );
-/* Same projects / order as live homepage showcase */
-$showcase_slugs = array('schatten', 'the-only-witness', 'la-cigale', 'annalog', 'sinema-leo');
+$showcase_slugs = !empty($site['featured_slugs']) ? $site['featured_slugs'] : array();
 $by_slug = array();
 foreach (cb_projects() as $p) {
     $by_slug[$p['slug']] = $p;
@@ -104,16 +104,21 @@ include cb_theme_dir() . '/templates/preview/nav.php';
         <?php if (!empty($panel['copy'])) : ?>
         <p class="pv-panel__copy"><?php cb_e($panel['copy']); ?></p>
         <?php endif; ?>
-        <?php cb_preview_ticket($panel['cta'][1], $panel['cta'][0], isset($panel['cta'][2]) ? $panel['cta'][2] : 'Explore'); ?>
+        <div class="pv-panel__actions">
+          <?php cb_preview_ticket($panel['cta'][1], $panel['cta'][0], isset($panel['cta'][2]) ? $panel['cta'][2] : 'Explore'); ?>
+          <?php if (!empty($panel['cta_secondary'])) : ?>
+          <?php cb_preview_ticket($panel['cta_secondary'][1], $panel['cta_secondary'][0], isset($panel['cta_secondary'][2]) ? $panel['cta_secondary'][2] : 'View', 'ink'); ?>
+          <?php endif; ?>
+        </div>
       </div>
     </section>
     <?php endforeach; ?>
 
-    <section class="pv-panel pv-panel--showcase" data-pv-panel>
+    <section class="pv-panel pv-panel--showcase" id="featured-work" data-pv-panel>
       <div class="pv-showcase" data-pv-showcase>
         <div class="pv-showcase__head">
-          <h2 class="pv-showcase__title">Showcase</h2>
-          <div class="pv-showcase__nav" role="group" aria-label="Showcase slides">
+          <h2 class="pv-showcase__title">Featured Work</h2>
+          <div class="pv-showcase__nav" role="group" aria-label="Featured work slides">
             <button type="button" class="pv-chip pv-chip--start pv-showcase__btn" data-pv-showcase-prev aria-label="Previous">
               <?php cb_preview_chip_shell('start'); ?>
               <span class="pv-chip__text" aria-hidden="true">

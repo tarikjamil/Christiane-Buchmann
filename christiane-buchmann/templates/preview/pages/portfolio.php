@@ -12,7 +12,7 @@ include cb_theme_dir() . '/templates/preview/nav.php';
     </div>
     <div class="pv-whero__content">
       <h1 class="pv-whero__title">Work</h1>
-      <p class="pv-whero__copy">Selected cinematography across narrative, music video, commercial, and documentary — frames built for story, atmosphere, and character.</p>
+      <p class="pv-whero__copy">Selected cinematography across fiction, series, documentary, and music videos. Frames built for story, atmosphere, and character.</p>
     </div>
   </section>
 

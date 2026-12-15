@@ -806,6 +806,12 @@ html.lenis, html.lenis body { height: auto; }
   line-height: 150%;
   opacity: 0.88;
 }
+.pv-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
 .pv-panel--showcase {
   background: var(--pv-paper);
   color: var(--pv-ink);
@@ -1339,12 +1345,16 @@ html.lenis, html.lenis body { height: auto; }
   text-align: center;
   text-wrap: balance;
 }
-.pv-pbody--cu {
+.pv-pbody--cu,
+.pv-pbody--links {
   padding: 2.5rem var(--pv-pad) 4rem;
 }
-.pv-pbody__cu {
+.pv-pbody__cu,
+.pv-pbody__links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 0.75rem 1rem;
   margin: 0 auto;
 }
 /* Stills gallery — staggered Filmbot-style grid + parallax + lightbox */

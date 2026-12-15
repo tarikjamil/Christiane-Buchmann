@@ -160,18 +160,29 @@ function cb_project_schema($p, $meta)
 {
     $series = preg_match('/series/i', $p['details'] . ' ' . $p['subtitle']);
     $types = array(
-        'narrative'   => $series ? 'TVSeries' : 'Movie',
+        'fiction'     => 'Movie',
+        'series'      => 'TVSeries',
         'documentary' => $series ? 'TVSeries' : 'Movie',
         'music-video' => 'MusicVideoObject',
         'commercial'  => 'CreativeWork',
+        'narrative'   => $series ? 'TVSeries' : 'Movie',
     );
-    $genres = array('narrative' => 'Drama', 'documentary' => 'Documentary', 'music-video' => 'Music video', 'commercial' => 'Commercial');
+    $genres = array(
+        'fiction' => 'Drama',
+        'series' => 'TV series',
+        'documentary' => 'Documentary',
+        'music-video' => 'Music video',
+        'commercial' => 'Commercial',
+        'narrative' => 'Drama',
+    );
+    $type = isset($types[$p['category']]) ? $types[$p['category']] : 'CreativeWork';
+    $genre = isset($genres[$p['category']]) ? $genres[$p['category']] : 'Drama';
     $work = array(
-        '@type'       => $types[$p['category']],
+        '@type'       => $type,
         '@id'         => $meta['canonical'] . '#work',
         'name'        => cb_project_name($p),
         'url'         => $meta['canonical'],
-        'genre'       => $genres[$p['category']],
+        'genre'       => $genre,
         'description' => $p['description'] ? $p['description'] : $p['details'],
         'image'       => $meta['image'],
         'contributor' => array(

@@ -177,7 +177,7 @@ function cb_cms_render_project_edit_page()
         'slug' => '',
         'title' => '',
         'name' => '',
-        'category' => 'narrative',
+        'category' => 'fiction',
         'subtitle' => '',
         'tagline' => '',
         'description' => '',

@@ -176,7 +176,14 @@ function cb_video_watch_url($video)
 
 function cb_video_label($project)
 {
-    $labels = array('narrative' => 'Watch trailer', 'documentary' => 'Watch trailer', 'music-video' => 'Watch video', 'commercial' => 'Watch film');
+    $labels = array(
+        'fiction' => 'Watch trailer',
+        'series' => 'Watch trailer',
+        'documentary' => 'Watch trailer',
+        'music-video' => 'Watch video',
+        'commercial' => 'Watch film',
+        'narrative' => 'Watch trailer',
+    );
     return isset($labels[$project['category']]) ? $labels[$project['category']] : 'Watch';
 }
 

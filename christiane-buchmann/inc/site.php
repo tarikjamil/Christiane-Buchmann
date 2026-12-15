@@ -1,21 +1,36 @@
 <?php
 /**
  * Site-wide content: contact details, agency, social profiles, Webflow IDs.
+ * About + category copy updated from client briefing 10.12.26.
  */
 
 return array(
     'name'        => 'Christiane Buchmann',
     'full_name'   => 'Christiane Buchmann, BVK',
     'job_title'   => 'Director of Photography',
-    'description' => 'Christiane Buchmann, BVK: German Director of Photography in Hamburg and Frankfurt for feature films, TV series, documentaries, music videos and commercials.',
-    'quote'       => '"Good stories change the world by inspiring action. They enable us to cross borders. I believe in the power of unique storytelling through strong characters, conflicts‚ and the magic of atmospheres."',
+    'description' => 'Christiane Buchmann, BVK: German Director of Photography in Hamburg and Frankfurt for feature films, TV series, documentaries and music videos.',
+    'quote'       => 'Every story invites us to see the world differently.',
+    'quote_de'    => 'Jede Geschichte lädt dazu ein, die Welt mit anderen Augen zu sehen.',
+
+    'home_tagline' => 'Cinematography shaped by story, character and atmosphere.',
+    'home_tagline_de' => 'Bildgestaltung, die aus Geschichten, Figuren und Atmosphäre entsteht.',
+    'about_teaser' => 'An eye for the unexpected. Curiosity about the world and the people in it.',
+    'about_teaser_de' => 'Ein Blick für das Unerwartete. Neugier auf die Welt und die Menschen darin.',
 
     'bio' => array(
-        'Christiane Buchmann is a distinctive Director of Photography with a strong sense of humanity. With individual visual aspects to tell a story, she is an upcoming strong voice in the german independent cinema. Buchmann is mostly intrigued by unique female storytelling, which she portraits with her camera in an exceptional intimate way - bringing characters’ inner-life to screen with honest subjectivity.',
-        'Buchmanns first feature film „Wo kein Schatten fällt/ Hanna’s Homecoming“ defines the mystery genre with a refreshing cinematic look. The film had it’s world premiere at the Women’s International Film Fest in Los Angeles and national at the prestigious german „Hofer Filmtage“ 2018. Her several short films and documentaries have made a long list of A festival participations among Clermont Ferrand Film Festival, Camerimage Film Festival, Cannes Short Film Corner, Palm Springs Short Fest, Mar del Plata International Film Fest and many others.',
-        'Buchmann studied one semester abroad at the famous filmschool EICTV in Cuba before she graduated 2010 at the University of Applied Science in Dortmund. In 2012 she did her Master degree in Cinematography at Hamburg Media School. Among others Buchmann was trained by Michael Ballhaus, Antonio Calvache, Yann Le Masson, Judith Kaufmann, Benedict Neuenfels and David Slama.',
-        'In 2013 Christiane took part in the Generation Campus “World of Post”, a VFX master class in Moscow, and in 2015 she was selected as a participant in the Berlinale Talents. 2018 Christiane joined the network Cinematographinnen. Since 2019 she is a member of the German Society of Cinematographers BVK.',
-        'Travelling all over the globe she loves getting inspired for her work.',
+        'Every story invites us to see the world differently.',
+        'I have always been curious about people, their stories and the worlds they live in. What draws me to a film is often the complexity of its characters, an unexpected perspective, emotional depth or a particular kind of humour. I love stories that make us look twice, challenge familiar ways of thinking or simply take us somewhere we haven\'t been before. This can be an intimate drama, a bold and unconventional film or a children\'s story that sparks imagination and takes its audience seriously.',
+        'As a cinematographer, I am interested in the atmosphere of a story and the visual world that grows from it. I don\'t think in terms of a signature look that can be applied to every film. Each story asks for its own language – shaped by its characters, its emotions and the world it inhabits.',
+        'I enjoy the exchange of ideas, the occasional disagreement, and the moment when something unexpected emerges from a conversation. I like to prepare thoroughly, but not to have everything decided in advance. On set, I want to stay curious, spontaneous and open to what unfolds in front of the camera.',
+        'Perhaps that\'s what I enjoy most about filmmaking: bringing different perspectives together and creating something that none of us could have made alone. Something that moves us, surprises us or stays with us for a while.',
+    ),
+
+    'bio_de' => array(
+        'Jede Geschichte lädt dazu ein, die Welt mit anderen Augen zu sehen.',
+        'Ich bin neugierig auf Menschen, ihre Geschichten und die Welten, in denen sie leben. Was mich an einem Film besonders interessiert, sind oft die Vielschichtigkeit seiner Figuren, eine unerwartete Perspektive, emotionale Tiefe oder eine besondere Art von Humor. Ich mag Geschichten, die uns genauer hinsehen lassen, vertraute Sichtweisen hinterfragen oder uns einfach an einen Ort führen, an dem wir noch nicht waren. Das kann ein intimes Drama sein, ein mutiger, unkonventioneller Film oder eine Kindergeschichte, die die Fantasie anregt und ihr Publikum ernst nimmt.',
+        'Als Bildgestalterin interessiert mich die Atmosphäre einer Geschichte und die visuelle Welt, die aus ihr heraus entsteht. Ich glaube nicht an einen bestimmten Look, der sich auf jeden Film übertragen lässt. Jede Geschichte verlangt nach einer eigenen Bildsprache – geprägt von ihren Figuren, ihren Emotionen und der Welt, in der sie spielt.',
+        'Ich mag den Austausch von Ideen, auch mal unterschiedliche Ansichten und den Moment, in dem aus einem Gespräch etwas Unerwartetes entsteht. Ich gehe gerne gut vorbereitet in einen Dreh und lasse mich gleichzeitig von den Momenten, Begegnungen und Ideen überraschen, die erst am Set entstehen.',
+        'Vielleicht ist es genau das, was mich am Filmemachen am meisten begeistert: unterschiedliche Perspektiven zusammenzubringen und gemeinsam etwas zu schaffen, das keiner von uns allein hätte entwickeln können. Etwas, das uns bewegt, überrascht oder noch eine Weile begleitet.',
     ),
 
     'awards' => array(
@@ -97,10 +112,47 @@ return array(
     ),
 
     'categories' => array(
-        'narrative'   => array('label' => 'Narrative', 'home_anchor' => 'features', 'showcase' => 'https://vimeo.com/showcase/7059924'),
-        'music-video' => array('label' => 'Music Video', 'home_anchor' => 'music', 'showcase' => 'https://vimeo.com/showcase/7059875'),
-        'commercial'  => array('label' => 'Commercial', 'home_anchor' => 'commercials', 'showcase' => 'https://vimeo.com/showcase/7059885'),
-        'documentary' => array('label' => 'Documentary', 'home_anchor' => 'documentaries', 'showcase' => 'https://vimeo.com/showcase/7059957'),
+        'fiction' => array(
+            'label' => 'Fiction',
+            'label_de' => 'Fiktion',
+            'statement' => 'Creating visual worlds that grow out of the story and its characters.',
+            'statement_de' => 'Visuelle Welten entwickeln, die aus der Geschichte und ihren Figuren heraus entstehen.',
+            'home_anchor' => 'fiction',
+            'showcase' => 'https://vimeo.com/showcase/7059924',
+        ),
+        'series' => array(
+            'label' => 'Series',
+            'label_de' => 'Serien',
+            'statement' => 'A visual language that holds a series together while giving each story room to unfold.',
+            'statement_de' => 'Eine Bildsprache, die eine Serie zusammenhält und zugleich jeder Geschichte Raum zur Entfaltung lässt.',
+            'home_anchor' => 'series',
+            'showcase' => 'https://vimeo.com/showcase/7059924',
+        ),
+        'documentary' => array(
+            'label' => 'Documentary',
+            'label_de' => 'Dokumentarfilm',
+            'statement' => 'Looking closely at people and the world around us, with curiosity and sensitivity.',
+            'statement_de' => 'Menschen und ihre Lebenswelten mit Neugier und Feingefühl betrachten.',
+            'home_anchor' => 'documentary',
+            'showcase' => 'https://vimeo.com/showcase/7059957',
+        ),
+        'music-video' => array(
+            'label' => 'Music Videos',
+            'label_de' => 'Musikvideos',
+            'statement' => 'Exploring the visual language of music through images, moods and movement.',
+            'statement_de' => 'Die visuelle Welt der Musik durch Bilder, Stimmungen und Bewegung erkunden.',
+            'home_anchor' => 'music',
+            'showcase' => 'https://vimeo.com/showcase/7059875',
+        ),
+    ),
+
+    /* Featured Work on the homepage (preview). */
+    'featured_slugs' => array(
+        'schatten',
+        'weihnachten-in-sommerby',
+        'la-cigale',
+        'sinema-leo',
+        'the-only-witness',
     ),
 
     /* Analytics — live layout only; preview stays untracked.

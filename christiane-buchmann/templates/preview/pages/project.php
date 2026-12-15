@@ -140,6 +140,19 @@ include cb_theme_dir() . '/templates/preview/nav.php';
   </section>
   <?php endif; ?>
 
+  <?php if (!empty($project['external_links']) && is_array($project['external_links'])) : ?>
+  <section class="pv-pbody pv-pbody--links" aria-label="Watch links">
+    <div class="pv-pbody__links">
+      <?php foreach ($project['external_links'] as $link) :
+        if (empty($link['url']) || empty($link['label'])) {
+            continue;
+        }
+        cb_preview_ticket($link['url'], $link['label'], 'Open', 'ink', 'target="_blank" rel="noopener"');
+      endforeach; ?>
+    </div>
+  </section>
+  <?php endif; ?>
+
   <?php if (!empty($project['crew_united'])) : ?>
   <section class="pv-pbody pv-pbody--cu">
     <div class="pv-pbody__cu">

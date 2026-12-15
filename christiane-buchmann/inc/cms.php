@@ -111,10 +111,11 @@ function cb_cms_reset_site()
 function cb_cms_categories()
 {
     return array(
-        'narrative'   => 'Narrative',
-        'music-video' => 'Music Video',
-        'commercial'  => 'Commercial',
+        'fiction'     => 'Fiction',
+        'series'      => 'Series',
         'documentary' => 'Documentary',
+        'music-video' => 'Music Videos',
+        'commercial'  => 'Commercial',
     );
 }
 
@@ -160,8 +161,8 @@ function cb_cms_sanitize_project($input, $existing = array())
     }
 
     $cats = cb_cms_categories();
-    $category = isset($input['category']) ? sanitize_key($input['category']) : (isset($project['category']) ? $project['category'] : 'narrative');
-    $project['category'] = isset($cats[$category]) ? $category : 'narrative';
+    $category = isset($input['category']) ? sanitize_key($input['category']) : (isset($project['category']) ? $project['category'] : 'fiction');
+    $project['category'] = isset($cats[$category]) ? $category : 'fiction';
 
     $project['draft'] = !empty($input['draft']);
 
