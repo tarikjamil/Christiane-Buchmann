@@ -1,7 +1,9 @@
 <?php
 $site = cb_site();
+$pv_lang = cb_preview_lang();
+$pv_locale = $pv_lang === 'de' ? 'de_DE' : 'en_US';
 ?><!DOCTYPE html>
-<html lang="en">
+<html lang="<?php echo esc_attr($pv_lang); ?>">
 <head>
   <meta charset="utf-8">
   <title><?php cb_e($page['title']); ?></title>
@@ -10,7 +12,7 @@ $site = cb_site();
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <meta name="theme-color" content="#0a0a0a">
   <meta property="og:site_name" content="<?php echo esc_attr($site['full_name']); ?>">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="<?php echo esc_attr($pv_locale); ?>">
   <meta property="og:type" content="<?php echo esc_attr($page['og_type']); ?>">
   <meta property="og:title" content="<?php echo esc_attr($page['title']); ?>">
   <meta property="og:description" content="<?php echo esc_attr($page['description']); ?>">
@@ -23,15 +25,19 @@ $site = cb_site();
   <link rel="icon" href="<?php echo esc_url(cb_asset('images/favicon.jpg', false)); ?>">
   <link rel="stylesheet" href="<?php echo esc_url(cb_asset('css/preview.css')); ?>">
 <?php
+$pv_trailer = cb_project_l(isset($page['project']) ? $page['project'] : array(), 'trailer_link');
+if (!is_array($pv_trailer)) {
+    $pv_trailer = array();
+}
 $pv_has_trailer = $page['template'] === 'project'
-    && (!empty($page['project']['videos']) || !empty($page['project']['trailer_link']));
+    && (!empty($page['project']['videos']) || !empty($pv_trailer));
 if ($pv_has_trailer) :
 ?>
   <link rel="stylesheet" href="<?php echo esc_url(cb_asset('css/theme.css')); ?>">
 <?php endif; ?>
 </head>
-<body class="pv pv-page-<?php echo esc_attr($page['template']); ?>">
-  <a class="pv-skip" href="#pv-main">Skip to content</a>
+<body class="pv pv-page-<?php echo esc_attr($page['template']); ?>" data-pv-lang="<?php echo esc_attr($pv_lang); ?>">
+  <a class="pv-skip" href="#pv-main"><?php cb_e(cb_t('Skip to content', 'Zum Inhalt springen')); ?></a>
 <?php include cb_theme_dir() . '/templates/preview/pages/' . $page['template'] . '.php'; ?>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
   <script src="<?php echo esc_url(cb_asset('js/preview.js')); ?>" defer></script>

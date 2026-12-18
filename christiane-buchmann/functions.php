@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/inc/cms.php';
 require_once __DIR__ . '/inc/helpers.php';
+require_once __DIR__ . '/inc/i18n.php';
 require_once __DIR__ . '/inc/router.php';
 require_once __DIR__ . '/inc/seo.php';
 require_once __DIR__ . '/inc/preview.php';

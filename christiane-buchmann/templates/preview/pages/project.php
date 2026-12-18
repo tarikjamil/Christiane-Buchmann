@@ -2,7 +2,12 @@
 $project = $page['project'];
 $site = cb_site();
 $name = cb_project_name($project);
-$cat = isset($site['categories'][$project['category']]) ? $site['categories'][$project['category']]['label'] : $project['category'];
+$cat = cb_category_label($project['category']);
+$description = cb_project_l($project, 'description');
+$trailer_link = cb_project_l($project, 'trailer_link');
+if (!is_array($trailer_link)) {
+    $trailer_link = array();
+}
 $hero_path = !empty($project['image']) ? $project['image'] : 'images/corious_retouched.jpg';
 $hero = cb_upload($hero_path);
 $credits = cb_preview_credits($project);
@@ -77,13 +82,13 @@ include cb_theme_dir() . '/templates/preview/nav.php';
   </section>
   <?php endif; ?>
 
-  <?php if ($project['description']) : ?>
+  <?php if ($description) : ?>
   <section class="pv-pbody">
-    <p class="pv-pbody__desc"><?php cb_e($project['description']); ?></p>
+    <p class="pv-pbody__desc"><?php cb_e($description); ?></p>
   </section>
   <?php endif; ?>
 
-  <?php if (!empty($project['videos']) || !empty($project['trailer_link'])) : ?>
+  <?php if (!empty($project['videos']) || !empty($trailer_link)) : ?>
   <section class="pv-ptrailer">
     <div class="pv-ptrailer__frame">
       <?php
@@ -127,11 +132,11 @@ include cb_theme_dir() . '/templates/preview/nav.php';
         </a>
           <?php endforeach; ?>
         <?php else : ?>
-        <a class="trailer pv-trailer pv-trailer--still" href="<?php echo esc_url($project['trailer_link']['url']); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr($project['trailer_link']['label'] . ': ' . $name); ?>">
+        <a class="trailer pv-trailer pv-trailer--still" href="<?php echo esc_url($trailer_link['url']); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr($trailer_link['label'] . ': ' . $name); ?>">
           <img class="trailer_poster" src="<?php echo esc_url($hero); ?>" alt="" width="1280" height="720">
           <span class="trailer_shade" aria-hidden="true"></span>
           <span class="pv-trailer__cta pv-trailer__cta--external" aria-hidden="true">
-            <span class="pv-trailer__label-text"><?php cb_e(strtoupper($project['trailer_link']['label'])); ?></span>
+            <span class="pv-trailer__label-text"><?php cb_e(strtoupper($trailer_link['label'])); ?></span>
           </span>
         </a>
         <?php endif; ?>
@@ -141,13 +146,13 @@ include cb_theme_dir() . '/templates/preview/nav.php';
   <?php endif; ?>
 
   <?php if (!empty($project['external_links']) && is_array($project['external_links'])) : ?>
-  <section class="pv-pbody pv-pbody--links" aria-label="Watch links">
+  <section class="pv-pbody pv-pbody--links" aria-label="<?php echo esc_attr(cb_t('Watch links', 'Ansehen')); ?>">
     <div class="pv-pbody__links">
       <?php foreach ($project['external_links'] as $link) :
         if (empty($link['url']) || empty($link['label'])) {
             continue;
         }
-        cb_preview_ticket($link['url'], $link['label'], 'Open', 'ink', 'target="_blank" rel="noopener"');
+        cb_preview_ticket($link['url'], $link['label'], cb_t('Open', 'Öffnen'), 'ink', 'target="_blank" rel="noopener"');
       endforeach; ?>
     </div>
   </section>
@@ -156,13 +161,13 @@ include cb_theme_dir() . '/templates/preview/nav.php';
   <?php if (!empty($project['crew_united'])) : ?>
   <section class="pv-pbody pv-pbody--cu">
     <div class="pv-pbody__cu">
-      <?php cb_preview_ticket($project['crew_united'], 'Full cast & crew on Crew United', 'Open', 'ink', 'target="_blank" rel="noopener"'); ?>
+      <?php cb_preview_ticket($project['crew_united'], cb_t('Full cast & crew on Crew United', 'Cast & Crew bei Crew United'), cb_t('Open', 'Öffnen'), 'ink', 'target="_blank" rel="noopener"'); ?>
     </div>
   </section>
   <?php endif; ?>
 
   <?php if (!empty($project['gallery'])) : ?>
-  <section class="pv-gallery" aria-label="Stills" data-pv-gallery>
+  <section class="pv-gallery" aria-label="<?php echo esc_attr(cb_t('Stills', 'Standbilder')); ?>" data-pv-gallery>
     <div class="pv-gallery__inner">
       <?php foreach ($project['gallery'] as $i => $img) :
         $place = ($i % 5) + 1;
@@ -216,8 +221,8 @@ include cb_theme_dir() . '/templates/preview/nav.php';
       <div class="pv-pcurious__shade"></div>
     </div>
     <div class="pv-pcurious__content">
-      <h2>Curious?</h2>
-      <?php cb_preview_ticket(cb_preview_url('contact'), 'Contact', 'Write', 'light'); ?>
+      <h2><?php cb_e(cb_t('Curious?', 'Neugierig?')); ?></h2>
+      <?php cb_preview_ticket(cb_preview_url_l('contact'), cb_t('Contact', 'Kontakt'), cb_t('Write', 'Schreiben'), 'light'); ?>
     </div>
   </section>
 </main>

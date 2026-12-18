@@ -8,7 +8,9 @@ return array(
     'name'        => 'Christiane Buchmann',
     'full_name'   => 'Christiane Buchmann, BVK',
     'job_title'   => 'Director of Photography',
+    'job_title_de' => 'Bildgestalterin',
     'description' => 'Christiane Buchmann, BVK: German Director of Photography in Hamburg and Frankfurt for feature films, TV series, documentaries and music videos.',
+    'description_de' => 'Christiane Buchmann, BVK: deutsche Bildgestalterin in Hamburg und Frankfurt für Kinofilme, TV-Serien, Dokumentarfilme und Musikvideos.',
     'quote'       => 'Every story invites us to see the world differently.',
     'quote_de'    => 'Jede Geschichte lädt dazu ein, die Welt mit anderen Augen zu sehen.',
 
@@ -36,46 +38,55 @@ return array(
     'awards' => array(
         array(
             'label' => '2× Nominated Best Cinematography',
+            'label_de' => '2× Nominiert Beste Kamera',
             'title' => 'Camerimage International Film Festival',
             'detail' => 'Nightbus & Dedowtschina',
         ),
         array(
             'label' => '2× Nominated Best Cinematography',
+            'label_de' => '2× Nominiert Beste Kamera',
             'title' => 'International Womens Filmfestival Dortmund / Cologne',
             'detail' => 'Efecto Dominó & Dedowtschina',
         ),
         array(
             'label' => 'Winner Youth Jury Award',
+            'label_de' => 'Gewinner Jugendjury-Preis',
             'title' => 'Clermont Ferrand International Short Film Festival',
             'detail' => 'Efecto Dominó',
         ),
         array(
             'label' => 'Winner Best Latin American Short Film',
+            'label_de' => 'Gewinner Bester lateinamerikanischer Kurzfilm',
             'title' => 'Mar del Plata International Film Festival',
             'detail' => 'Efecto Dominó',
         ),
         array(
             'label' => 'Winner Young Talent Award',
+            'label_de' => 'Gewinner Nachwuchspreis',
             'title' => 'European Film Festival Lille',
             'detail' => 'Efecto Dominó',
         ),
         array(
             'label' => 'Winner Official Murnau Award',
+            'label_de' => 'Gewinner Offizieller Murnau-Preis',
             'title' => 'Murnau Foundation Wiesbaden',
             'detail' => 'ExMun',
         ),
         array(
             'label' => 'Nominated German Newcomer Film Award',
+            'label_de' => 'Nominiert Deutscher Nachwuchsfilmpreis',
             'title' => 'First Steps Award',
             'detail' => 'Dedowtschina',
         ),
         array(
             'label' => 'Winner LisFE Award',
+            'label_de' => 'Gewinner LisFE Award',
             'title' => 'Leiden International Film Festival',
             'detail' => 'Efecto Dominó',
         ),
         array(
             'label' => 'Presented in Short Film Corner',
+            'label_de' => 'Präsentiert in der Short Film Corner',
             'title' => 'Festival de Cannes',
             'detail' => 'Sinema Leo',
         ),

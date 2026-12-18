@@ -620,7 +620,8 @@ function cb_preview_dispatch($subpath)
 
     if (preg_match('#^all-projects/([a-z0-9-]+)$#', $subpath, $m)) {
         $project = cb_project($m[1]);
-        if ($project && empty($project['draft'])) {
+        /* Preview shows drafts so the client can review unfinished titles. */
+        if ($project) {
             return cb_preview_render('project', array('project' => $project));
         }
     }

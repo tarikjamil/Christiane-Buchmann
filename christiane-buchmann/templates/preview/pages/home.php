@@ -5,63 +5,63 @@ $panels = array(
     array(
         'id' => 'enter',
         'kind' => 'intro',
-        'kicker' => 'Director of Photography · BVK',
+        'kicker' => cb_t('Director of Photography · BVK', 'Bildgestalterin · BVK'),
         'title' => 'Christiane\nBuchmann',
-        'copy' => $site['home_tagline'],
-        'cta' => array('Enter', cb_preview_url('portfolio'), 'Explore'),
-        'cta_secondary' => array('Featured Work', '#featured-work', 'View'),
+        'copy' => cb_site_l('home_tagline'),
+        'cta' => array(cb_t('Enter', 'Eintreten'), cb_preview_url_l('portfolio'), cb_t('Explore', 'Entdecken')),
+        'cta_secondary' => array(cb_t('Featured Work', 'Ausgewählte Arbeiten'), '#featured-work', cb_t('View', 'Ansehen')),
         'image' => null,
         'video' => $site['hero_video'],
     ),
     array(
         'id' => 'about',
         'kind' => 'story',
-        'kicker' => 'About',
-        'title' => "Stories\nthat change\nthe *frame*",
-        'copy' => $site['about_teaser'],
-        'cta' => array('About', cb_preview_url('about')),
+        'kicker' => cb_t('About', 'Über mich'),
+        'title' => cb_t("Stories\nthat change\nthe *frame*", "Geschichten,\ndie den *Blick*\nverändern"),
+        'copy' => cb_site_l('about_teaser'),
+        'cta' => array(cb_t('About', 'Über mich'), cb_preview_url_l('about')),
         'image' => 'images/about-me_retouched.jpg',
     ),
     array(
         'id' => 'fiction',
         'kind' => 'work',
-        'kicker' => 'Fiction',
-        'title' => 'Features\n& films',
-        'copy' => $site['categories']['fiction']['statement'],
-        'cta' => array('View fiction', cb_preview_url('portfolio') . '#fiction'),
+        'kicker' => cb_category_label('fiction'),
+        'title' => cb_t("Features\n& films", "Kinofilme\n& Features"),
+        'copy' => cb_category_statement('fiction'),
+        'cta' => array(cb_t('View fiction', 'Fiktion ansehen'), cb_preview_url_l('portfolio') . '#fiction'),
         'image' => 'images/Feature-bearbeitet.jpg',
     ),
     array(
         'id' => 'series',
         'kind' => 'work',
-        'kicker' => 'Series',
-        'title' => 'Series\n& episodes',
-        'copy' => $site['categories']['series']['statement'],
-        'cta' => array('View series', cb_preview_url('portfolio') . '#series'),
+        'kicker' => cb_category_label('series'),
+        'title' => cb_t("Series\n& episodes", "Serien\n& Episoden"),
+        'copy' => cb_category_statement('series'),
+        'cta' => array(cb_t('View series', 'Serien ansehen'), cb_preview_url_l('portfolio') . '#series'),
         'image' => 'images/whatido.jpg',
     ),
     array(
         'id' => 'documentary',
         'kind' => 'work',
-        'kicker' => 'Documentary',
-        'title' => 'Presence\n& truth',
-        'copy' => $site['categories']['documentary']['statement'],
-        'cta' => array('View documentary', cb_preview_url('portfolio') . '#documentary'),
+        'kicker' => cb_category_label('documentary'),
+        'title' => cb_t("Presence\n& truth", "Präsenz\n& Wahrheit"),
+        'copy' => cb_category_statement('documentary'),
+        'cta' => array(cb_t('View documentary', 'Dokumentarfilme'), cb_preview_url_l('portfolio') . '#documentary'),
         'image' => 'images/Documentaries-bearbeitet.jpg',
     ),
     array(
         'id' => 'music',
         'kind' => 'work',
-        'kicker' => 'Music Videos',
-        'title' => 'Rhythm\n& image',
-        'copy' => $site['categories']['music-video']['statement'],
-        'cta' => array('View music', cb_preview_url('portfolio') . '#music-video'),
+        'kicker' => cb_category_label('music-video'),
+        'title' => cb_t("Rhythm\n& image", "Rhythmus\n& Bild"),
+        'copy' => cb_category_statement('music-video'),
+        'cta' => array(cb_t('View music', 'Musikvideos'), cb_preview_url_l('portfolio') . '#music-video'),
         'image' => 'images/aboutpage.jpg',
     ),
 );
 $showcase_slugs = !empty($site['featured_slugs']) ? $site['featured_slugs'] : array();
 $by_slug = array();
-foreach (cb_projects() as $p) {
+foreach (cb_projects(true) as $p) {
     $by_slug[$p['slug']] = $p;
 }
 $featured = array();
@@ -105,9 +105,9 @@ include cb_theme_dir() . '/templates/preview/nav.php';
         <p class="pv-panel__copy"><?php cb_e($panel['copy']); ?></p>
         <?php endif; ?>
         <div class="pv-panel__actions">
-          <?php cb_preview_ticket($panel['cta'][1], $panel['cta'][0], isset($panel['cta'][2]) ? $panel['cta'][2] : 'Explore'); ?>
+          <?php cb_preview_ticket($panel['cta'][1], $panel['cta'][0], isset($panel['cta'][2]) ? $panel['cta'][2] : cb_t('Explore', 'Entdecken')); ?>
           <?php if (!empty($panel['cta_secondary'])) : ?>
-          <?php cb_preview_ticket($panel['cta_secondary'][1], $panel['cta_secondary'][0], isset($panel['cta_secondary'][2]) ? $panel['cta_secondary'][2] : 'View', 'ink'); ?>
+          <?php cb_preview_ticket($panel['cta_secondary'][1], $panel['cta_secondary'][0], isset($panel['cta_secondary'][2]) ? $panel['cta_secondary'][2] : cb_t('View', 'Ansehen'), 'ink'); ?>
           <?php endif; ?>
         </div>
       </div>
@@ -117,15 +117,15 @@ include cb_theme_dir() . '/templates/preview/nav.php';
     <section class="pv-panel pv-panel--showcase" id="featured-work" data-pv-panel>
       <div class="pv-showcase" data-pv-showcase>
         <div class="pv-showcase__head">
-          <h2 class="pv-showcase__title">Featured Work</h2>
-          <div class="pv-showcase__nav" role="group" aria-label="Featured work slides">
-            <button type="button" class="pv-chip pv-chip--start pv-showcase__btn" data-pv-showcase-prev aria-label="Previous">
+          <h2 class="pv-showcase__title"><?php cb_e(cb_t('Featured Work', 'Ausgewählte Arbeiten')); ?></h2>
+          <div class="pv-showcase__nav" role="group" aria-label="<?php echo esc_attr(cb_t('Featured work slides', 'Ausgewählte Arbeiten')); ?>">
+            <button type="button" class="pv-chip pv-chip--start pv-showcase__btn" data-pv-showcase-prev aria-label="<?php echo esc_attr(cb_t('Previous', 'Zurück')); ?>">
               <?php cb_preview_chip_shell('start'); ?>
               <span class="pv-chip__text" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" d="M12 8 H3.75 M7.75 4 L3.25 8 L7.75 12"/></svg>
               </span>
             </button>
-            <button type="button" class="pv-chip pv-chip--end pv-showcase__btn" data-pv-showcase-next aria-label="Next">
+            <button type="button" class="pv-chip pv-chip--end pv-showcase__btn" data-pv-showcase-next aria-label="<?php echo esc_attr(cb_t('Next', 'Weiter')); ?>">
               <?php cb_preview_chip_shell('end'); ?>
               <span class="pv-chip__text" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" d="M3 8 H12.25 M8.25 4 L12.75 8 L8.25 12"/></svg>
@@ -136,10 +136,10 @@ include cb_theme_dir() . '/templates/preview/nav.php';
         <div class="pv-showcase__rail" data-pv-showcase-rail tabindex="0">
           <?php foreach ($featured as $i => $project) :
             $img_path = !empty($project['image']) ? $project['image'] : 'images/corious_retouched.jpg';
-            $cat = $site['categories'][$project['category']]['label'];
+            $cat = cb_category_label($project['category']);
             $year = cb_project_year($project);
           ?>
-          <a class="pv-showcase__card" href="<?php echo esc_url(cb_preview_project_url($project['slug'])); ?>">
+          <a class="pv-showcase__card" href="<?php echo esc_url(cb_preview_project_url_l($project['slug'])); ?>">
             <div class="pv-showcase__visual">
               <img<?php echo cb_img_attrs($img_path, '(max-width: 899px) 85vw, 28vw'); ?> alt="<?php echo esc_attr(cb_project_alt($project)); ?>" loading="lazy" decoding="async">
             </div>
@@ -154,7 +154,7 @@ include cb_theme_dir() . '/templates/preview/nav.php';
           <?php endforeach; ?>
         </div>
         <div class="pv-showcase__foot">
-          <?php cb_preview_ticket(cb_preview_url('portfolio'), 'All work', 'Explore', 'ink'); ?>
+          <?php cb_preview_ticket(cb_preview_url_l('portfolio'), cb_t('All work', 'Alle Arbeiten'), cb_t('Explore', 'Entdecken'), 'ink'); ?>
         </div>
       </div>
     </section>

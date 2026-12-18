@@ -25,9 +25,7 @@ return array(
             'url' => 'https://story.ndr.de/nordlichter-2026/nordlichter-2026/nordlichter-2026-erinner-mich-an-morgen',
         ),
         'gallery' => array(),
-        'notes' => array(
-            'Needs new tile image (too similar to Weihnachten in Sommerby).',
-        ),
+        'notes' => array(),
         'details' => 'Germany 2026 | TV feature for NDR | 90 min | Shooting format: Arri Alexa Mini, 16:9 | Lenses: Cooke S4',
         'credits' => array(
             'Script: Manuel Ostwald, Friedrich Tiedtke, Ida Åkerstrøm Knudsen, Stefanie Reinsperger',
@@ -44,6 +42,12 @@ return array(
         'crew_united' => 'https://www.crew-united.com/de/Erinner-mich-an-morgen__343501.html',
         'image' => 'images/projects/erinner-mich-an-morgen.jpg',
         'image_credit' => '© NDR/Thomas Leidig',
+        'description_de' => 'Lea, eine engagierte Pflegerin auf einer Demenzstation, stärkt ihre Patientinnen und Patienten durch fantasievolles Rollenspiel in ihren Erinnerungen. Als Hedda, eine deutlich jüngere Bewohnerin, sie subtil an die eigene Mutter erinnert, beginnen die Grenzen zwischen Fürsorge und Selbstverlust zu verschwimmen. Ein riskantes Rollenspiel droht, Leas Leben und Identität aus der Bahn zu werfen.',
+        'tagline_de' => 'Premiere Filmfest Hamburg 2026',
+        'trailer_link_de' => array(
+            'label' => 'Mehr beim NDR',
+            'url' => 'https://story.ndr.de/nordlichter-2026/nordlichter-2026/nordlichter-2026-erinner-mich-an-morgen',
+        ),
     ),
     array(
         'slug' => 'weihnachten-in-sommerby',
@@ -120,9 +124,7 @@ return array(
             ),
         ),
         'gallery' => array(),
-        'notes' => array(
-            'Needs new tile image (too similar to Die Kälte der Erde).',
-        ),
+        'notes' => array(),
         'details' => 'Germany 2018 | Mysterydrama | 96 min | Shooting format: 3,2k Arri Alexa 1:1,78 / 1:2,35 DCP| NDR, FFHSH, Nordmedia.',
         'credits' => array(
             'Script: Lena Krumkamp',
@@ -133,7 +135,9 @@ return array(
             'Commissioning editor: Sabine Holtgreve, NDR.',
         ),
         'crew_united' => 'https://www.crew-united.com/en/Wo-kein-Schatten-faellt__223436.html',
-        'image' => '/wp-content/uploads/2020/05/Filmstill-WKSF-18.jpg',
+        'image' => 'images/projects/schatten.jpg',
+        'description_de' => 'Nach drei Jahren Internat kehrt die ruhige Hanna erstmals in ihr Heimatdorf zurück. Dort soll sie in den Sommerferien im Schlachthof ihres Vaters aushelfen. Doch Hanna merkt schnell, dass sie hier nicht willkommen ist. Ihre Mutter verschwand vor vielen Jahren im Moor – und mit ihr drei Männer. Der anhaltende Glaube der Dorfbewohner, Hannas Mutter sei eine Hexe gewesen, die die Männer in den Tod gelockt habe, hält sich bis heute. Je mehr Hanna ihrer Mutter gleicht, desto stärker trifft sie der Verdacht, vom Bösen besessen zu sein.',
+        'tagline_de' => 'Premiere International Women\'s Film Festival LA | Gewinner Exground Film Festival',
     ),
     array(
         'slug' => 'la-cigale',
@@ -236,7 +240,7 @@ return array(
         'credits' => array(
             'DoP/ Cinematography: Christiane Buchmann',
         ),
-        'image' => '',
+        'image' => 'images/projects/nachtbus.jpg',
         'image_credit' => '',
     ),
     array(
@@ -457,7 +461,13 @@ return array(
             'DoP/ Cinematography: Moritz Schultheiss',
             'Camera operator: Christiane Buchmann',
         ),
-        'image' => '',
+        'image' => 'images/projects/fuer-immer-sommer-90.jpg',
+        'trailer_link_de' => array(
+            'label' => 'In der ARD Mediathek ansehen',
+            'url' => 'https://www.ardmediathek.de/video/fuer-immer-sommer-90/folge-1-andy/ard/Y3JpZDovL2Rhc2Vyc3RlLmRlL2bDvHIgaW1tZXIgc29tbWVyIDkwLzIwMjEtMDEtMDZfMjAtMTUtTUVa',
+        ),
+        'description_de' => 'Vier Folgen für die ARD. Christiane Buchmann als Kameraoperateurin; DoP Moritz Schultheiss.',
+        'tagline_de' => '4 Folgen · Operator (DoP: Moritz Schultheiss)',
     ),
     array(
         'slug' => 'soko-koeln',
@@ -466,17 +476,18 @@ return array(
         'title' => 'SOKO KÖLN',
         'subtitle' => '',
         'tagline' => '4 episodes',
+        'tagline_de' => '4 Folgen',
         'description' => '',
         'videos' => array(),
         'gallery' => array(),
         'notes' => array(
-            'Episodes: Eiskalt, Tödliche Harmonie, Dart King, Ins Abseits gelaufen. Four tile images needed.',
+            'Episodes: Eiskalt, Tödliche Harmonie, Dart King, Ins Abseits gelaufen. Interim tile — final stills TBD.',
         ),
         'details' => '',
         'credits' => array(
             'DoP/ Cinematography: Christiane Buchmann',
         ),
-        'image' => '',
+        'image' => 'images/projects/soko-koeln.jpg',
         'draft' => true,
     ),
     array(
@@ -486,17 +497,18 @@ return array(
         'title' => 'GROSSSTADTREVIER',
         'subtitle' => '',
         'tagline' => '4 episodes',
+        'tagline_de' => '4 Folgen',
         'description' => '',
         'videos' => array(),
         'gallery' => array(),
         'notes' => array(
-            'Episodes: Bruderkrieg, Vendetta, Schutzgeld, Nichts mehr wie es war. Four images or making-of TBD.',
+            'Episodes: Bruderkrieg, Vendetta, Schutzgeld, Nichts mehr wie es war. Interim tile — final stills TBD.',
         ),
         'details' => '',
         'credits' => array(
             'DoP/ Cinematography: Christiane Buchmann',
         ),
-        'image' => '',
+        'image' => 'images/projects/grosstadtrevier.jpg',
         'draft' => true,
     ),
     array(
@@ -572,17 +584,18 @@ return array(
         'title' => 'WIR',
         'subtitle' => '',
         'tagline' => '4 episodes',
+        'tagline_de' => '4 Folgen',
         'description' => '',
         'videos' => array(),
         'gallery' => array(),
         'notes' => array(
-            'Four images needed.',
+            'Interim tile — final stills TBD.',
         ),
         'details' => '',
         'credits' => array(
             'DoP/ Cinematography: Christiane Buchmann',
         ),
-        'image' => '',
+        'image' => 'images/projects/wir.jpg',
         'draft' => true,
     ),
     array(

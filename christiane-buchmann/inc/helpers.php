@@ -177,14 +177,15 @@ function cb_video_watch_url($video)
 function cb_video_label($project)
 {
     $labels = array(
-        'fiction' => 'Watch trailer',
-        'series' => 'Watch trailer',
-        'documentary' => 'Watch trailer',
-        'music-video' => 'Watch video',
-        'commercial' => 'Watch film',
-        'narrative' => 'Watch trailer',
+        'fiction' => array('Watch trailer', 'Trailer ansehen'),
+        'series' => array('Watch trailer', 'Trailer ansehen'),
+        'documentary' => array('Watch trailer', 'Trailer ansehen'),
+        'music-video' => array('Watch video', 'Video ansehen'),
+        'commercial' => array('Watch film', 'Film ansehen'),
+        'narrative' => array('Watch trailer', 'Trailer ansehen'),
     );
-    return isset($labels[$project['category']]) ? $labels[$project['category']] : 'Watch';
+    $pair = isset($labels[$project['category']]) ? $labels[$project['category']] : array('Watch', 'Ansehen');
+    return function_exists('cb_t') ? cb_t($pair[0], $pair[1]) : $pair[0];
 }
 
 function cb_theme_dir()
