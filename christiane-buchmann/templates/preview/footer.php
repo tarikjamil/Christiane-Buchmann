@@ -22,6 +22,12 @@ $site = cb_site();
         <?php cb_preview_hover_link(cb_preview_url_l('portfolio'), cb_t('Work', 'Arbeit')); ?>
         <?php cb_preview_hover_link(cb_preview_url_l('about'), cb_t('About', 'Über mich')); ?>
         <?php cb_preview_hover_link(cb_preview_url_l('contact'), cb_t('Contact', 'Kontakt')); ?>
+        <?php $pv_lang = cb_preview_lang(); ?>
+        <div class="pv-nav__langs pv-footer__langs" role="group" aria-label="<?php echo esc_attr(cb_t('Language', 'Sprache')); ?>">
+          <a class="pv-nav__lang<?php echo $pv_lang === 'en' ? ' is-active' : ''; ?>" href="<?php echo esc_url(cb_preview_lang_url('en')); ?>" hreflang="en" lang="en"<?php echo $pv_lang === 'en' ? ' aria-current="true"' : ''; ?>>EN</a>
+          <span class="pv-nav__lang-sep" aria-hidden="true">/</span>
+          <a class="pv-nav__lang<?php echo $pv_lang === 'de' ? ' is-active' : ''; ?>" href="<?php echo esc_url(cb_preview_lang_url('de')); ?>" hreflang="de" lang="de"<?php echo $pv_lang === 'de' ? ' aria-current="true"' : ''; ?>>DE</a>
+        </div>
       </div>
       <div class="pv-footer__col">
         <h2 class="pv-footer__heading"><?php cb_e(cb_t('Work', 'Arbeit')); ?></h2>

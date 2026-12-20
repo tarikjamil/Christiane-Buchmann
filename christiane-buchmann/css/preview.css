@@ -2529,6 +2529,14 @@ main.pv-contact {
 }
 .pv-footer__col .pv-hover:is(:hover, :focus-visible),
 .pv-footer__col a:hover { opacity: 1; }
+.pv-footer__col .pv-footer__langs {
+  margin: 0.65rem 0 0;
+  font-size: 0.78rem;
+}
+.pv-footer__col .pv-footer__langs .pv-nav__lang { font-size: inherit; opacity: 0.5; }
+.pv-footer__col .pv-footer__langs .pv-nav__lang-sep { font-size: inherit; opacity: 0.35; }
+.pv-footer__col .pv-footer__langs .pv-nav__lang.is-active,
+.pv-footer__col .pv-footer__langs .pv-nav__lang:is(:hover, :focus-visible) { opacity: 1; }
 .pv-footer__bottom {
   display: flex;
   flex-wrap: wrap;
