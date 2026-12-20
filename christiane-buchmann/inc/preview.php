@@ -600,12 +600,31 @@ function cb_preview_meta_rows($project)
     return $rows;
 }
 
+function cb_preview_redirect($path)
+{
+    header('Location: ' . cb_preview_url($path), true, 302);
+    exit;
+}
+
 function cb_preview_dispatch($subpath)
 {
     $subpath = trim($subpath, '/');
     header('X-Robots-Tag: noindex, nofollow', true);
 
-    if ($subpath === '') {
+    list($lang, $en_path) = cb_parse_lang_path($subpath);
+
+    /* Old ?lang= links from the first DE/EN preview. */
+    if (!empty($_GET['lang']) && in_array($_GET['lang'], cb_langs(), true)) {
+        cb_preview_redirect(cb_localize_path($en_path, $_GET['lang']));
+    }
+    /* e.g. /de/about/ → /de/ueber-mich/ */
+    if (cb_localize_path($en_path, $lang) !== $subpath) {
+        cb_preview_redirect(cb_localize_path($en_path, $lang));
+    }
+
+    cb_set_lang($lang, $en_path);
+
+    if ($en_path === '') {
         return cb_preview_render('home');
     }
 
@@ -614,11 +633,11 @@ function cb_preview_dispatch($subpath)
         'portfolio' => 'portfolio',
         'contact'   => 'contact',
     );
-    if (isset($pages[$subpath])) {
-        return cb_preview_render($pages[$subpath]);
+    if (isset($pages[$en_path])) {
+        return cb_preview_render($pages[$en_path]);
     }
 
-    if (preg_match('#^all-projects/([a-z0-9-]+)$#', $subpath, $m)) {
+    if (preg_match('#^all-projects/([a-z0-9-]+)$#', $en_path, $m)) {
         $project = cb_project($m[1]);
         /* Preview shows drafts so the client can review unfinished titles. */
         if ($project) {
@@ -626,18 +645,13 @@ function cb_preview_dispatch($subpath)
         }
     }
 
+    cb_set_lang($lang, '');
     return cb_preview_render('home', array('status' => 404));
 }
 
 function cb_preview_canonical($template, $vars = array())
 {
-    if ($template === 'home') {
-        return cb_preview_url('');
-    }
-    if ($template === 'project' && !empty($vars['project']['slug'])) {
-        return cb_preview_url('all-projects/' . $vars['project']['slug']);
-    }
-    return cb_preview_url($template);
+    return cb_preview_url(cb_localize_path(cb_lang_en_path(), cb_lang()));
 }
 
 function cb_preview_render($template, $vars = array())
@@ -652,9 +666,10 @@ function cb_preview_render($template, $vars = array())
     $meta['robots'] = 'noindex, nofollow';
     $meta['canonical'] = cb_preview_canonical($template, $vars);
     if ($page['status'] === 404) {
-        $meta['title'] = 'Page not found – ' . cb_site('name');
-        $meta['description'] = 'This redesign preview page could not be found.';
+        $meta['title'] = cb_t('Page not found', 'Seite nicht gefunden') . ' – ' . cb_site('name');
+        $meta['description'] = cb_t('This redesign preview page could not be found.', 'Diese Seite der Vorschau wurde nicht gefunden.');
     }
+    $meta['alternates'] = cb_preview_alternates();
 
     $page = array_merge($page, $meta);
 

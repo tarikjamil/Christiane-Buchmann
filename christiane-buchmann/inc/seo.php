@@ -7,9 +7,12 @@ function cb_page_meta($page)
 {
     $site = cb_site();
     $meta = array(
-        'title'       => $site['full_name'] . ' – Director of Photography, Hamburg',
-        'description' => $site['description'],
-        'canonical'   => cb_url('/'),
+        'title'       => cb_t(
+            $site['full_name'] . ' – Director of Photography, Hamburg',
+            $site['full_name'] . ' – Bildgestalterin / Kamerafrau, Hamburg'
+        ),
+        'description' => cb_t($site['description'], isset($site['description_de']) ? $site['description_de'] : null),
+        'canonical'   => cb_url_l(''),
         'image'       => cb_asset('images/about-me_retouched.jpg', false),
         'robots'      => 'index, follow, max-image-preview:large',
         'og_type'     => 'website',
@@ -17,22 +20,31 @@ function cb_page_meta($page)
 
     switch ($page['template']) {
         case 'about':
-            $meta['title'] = 'About Christiane Buchmann – Director of Photography';
-            $meta['description'] = 'Biography and awards of Christiane Buchmann, BVK: German cinematographer trained at Hamburg Media School, EICTV Cuba and Berlinale Talents.';
-            $meta['canonical'] = cb_url('about/');
+            $meta['title'] = cb_t('About Christiane Buchmann – Director of Photography', 'Über Christiane Buchmann – Bildgestalterin (DoP)');
+            $meta['description'] = cb_t(
+                'Biography and awards of Christiane Buchmann, BVK: German cinematographer trained at Hamburg Media School, EICTV Cuba and Berlinale Talents.',
+                'Biografie und Auszeichnungen von Christiane Buchmann, BVK: Bildgestalterin aus Hamburg, ausgebildet an der Hamburg Media School, der EICTV Kuba und bei den Berlinale Talents.'
+            );
+            $meta['canonical'] = cb_url_l('about');
             $meta['image'] = cb_asset('images/about.jpg', false);
             $meta['og_type'] = 'profile';
             break;
         case 'portfolio':
-            $meta['title'] = 'Filmography & Work – Christiane Buchmann, DoP';
-            $meta['description'] = 'Work by cinematographer Christiane Buchmann: TV series and films (Tatort, SOKO Linz, Ein Fall für Zwei), music videos, commercials, documentaries.';
-            $meta['canonical'] = cb_url('portfolio/');
+            $meta['title'] = cb_t('Filmography & Work – Christiane Buchmann, DoP', 'Filmografie & Arbeiten – Christiane Buchmann, Bildgestalterin');
+            $meta['description'] = cb_t(
+                'Work by cinematographer Christiane Buchmann: TV series and films (Tatort, SOKO Linz, Ein Fall für Zwei), music videos, commercials, documentaries.',
+                'Arbeiten der Bildgestalterin Christiane Buchmann: Spielfilme und TV-Serien (Tatort, SOKO Linz, Ein Fall für Zwei), Dokumentarfilme und Musikvideos.'
+            );
+            $meta['canonical'] = cb_url_l('portfolio');
             $meta['image'] = cb_asset('images/Feature-bearbeitet.jpg', false);
             break;
         case 'contact':
-            $meta['title'] = 'Contact & Agency – Christiane Buchmann, DoP';
-            $meta['description'] = 'Contact Christiane Buchmann, BVK, Director of Photography in Hamburg / Frankfurt. Represented by ' . $site['agency']['name'] . ' (' . $site['agency']['agent'] . ').';
-            $meta['canonical'] = cb_url('contact/');
+            $meta['title'] = cb_t('Contact & Agency – Christiane Buchmann, DoP', 'Kontakt & Agentur – Christiane Buchmann, Bildgestalterin');
+            $meta['description'] = cb_t(
+                'Contact Christiane Buchmann, BVK, Director of Photography in Hamburg / Frankfurt. Represented by ' . $site['agency']['name'] . ' (' . $site['agency']['agent'] . ').',
+                'Kontakt zu Christiane Buchmann, BVK, Bildgestalterin in Hamburg / Frankfurt. Vertreten durch ' . $site['agency']['name'] . ' (' . $site['agency']['agent'] . ').'
+            );
+            $meta['canonical'] = cb_url_l('contact');
             break;
         case 'privacy':
             $meta['title'] = 'GDPR Privacy Notice – ' . $site['name'];
@@ -43,8 +55,9 @@ function cb_page_meta($page)
             $p = $page['project'];
             $name = cb_project_name($p);
             $meta['title'] = cb_fit_title($name);
-            $intro = $name . ' – cinematography by Christiane Buchmann, BVK.';
-            $meta['description'] = cb_excerpt($intro . ' ' . ($p['details'] ? $p['details'] : $p['description']), 160);
+            $intro = $name . cb_t(' – cinematography by Christiane Buchmann, BVK.', ' – Bildgestaltung: Christiane Buchmann, BVK.');
+            $desc = cb_preview_is_de() && !empty($p['description_de']) ? $p['description_de'] : ($p['details'] ? $p['details'] : $p['description']);
+            $meta['description'] = cb_excerpt($intro . ' ' . $desc, 160);
             $meta['canonical'] = cb_project_url($p['slug']);
             $meta['image'] = $p['image'] ? cb_upload($p['image']) : $meta['image'];
             $meta['og_type'] = 'video.other';
@@ -53,7 +66,7 @@ function cb_page_meta($page)
             }
             break;
         case '404':
-            $meta['title'] = 'Page not found – ' . $site['name'];
+            $meta['title'] = cb_t('Page not found', 'Seite nicht gefunden') . ' – ' . $site['name'];
             $meta['robots'] = 'noindex, follow';
             break;
     }
@@ -183,7 +196,8 @@ function cb_project_schema($p, $meta)
         'name'        => cb_project_name($p),
         'url'         => $meta['canonical'],
         'genre'       => $genre,
-        'description' => $p['description'] ? $p['description'] : $p['details'],
+        'description' => cb_project_l($p, 'description') ? cb_project_l($p, 'description') : $p['details'],
+        'inLanguage'  => cb_lang(),
         'image'       => $meta['image'],
         'contributor' => array(
             '@type'       => 'Role',
@@ -228,7 +242,7 @@ function cb_schema($page, $meta)
             '@id'        => cb_url('/#website'),
             'url'        => cb_url('/'),
             'name'       => $site['full_name'],
-            'inLanguage' => 'en',
+            'inLanguage' => cb_i18n_live() || !empty($page['is_preview']) ? cb_langs() : 'en',
             'publisher'  => array('@id' => cb_url('/#person')),
         ),
         cb_person_schema(),
@@ -241,7 +255,7 @@ function cb_schema($page, $meta)
         'description'=> $meta['description'],
         'isPartOf'   => array('@id' => cb_url('/#website')),
         'about'      => array('@id' => cb_url('/#person')),
-        'inLanguage' => 'en',
+        'inLanguage' => cb_lang(),
     );
     if ($page['template'] === 'about') {
         $webpage['@type'] = 'ProfilePage';
@@ -254,15 +268,15 @@ function cb_schema($page, $meta)
         foreach (cb_projects() as $i => $p) {
             $items[] = array('@type' => 'ListItem', 'position' => $i + 1, 'url' => cb_project_url($p['slug']), 'name' => cb_project_name($p));
         }
-        $webpage['mainEntity'] = array('@type' => 'ItemList', 'name' => 'Filmography of Christiane Buchmann', 'itemListElement' => $items);
+        $webpage['mainEntity'] = array('@type' => 'ItemList', 'name' => cb_t('Filmography of Christiane Buchmann', 'Filmografie von Christiane Buchmann'), 'itemListElement' => $items);
     } elseif ($page['template'] === 'project') {
         $graph[] = cb_project_schema($page['project'], $meta);
         $webpage['mainEntity'] = array('@id' => $meta['canonical'] . '#work');
         $webpage['breadcrumb'] = array(
             '@type' => 'BreadcrumbList',
             'itemListElement' => array(
-                array('@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => cb_url('/')),
-                array('@type' => 'ListItem', 'position' => 2, 'name' => 'Work', 'item' => cb_url('portfolio/')),
+                array('@type' => 'ListItem', 'position' => 1, 'name' => cb_t('Home', 'Start'), 'item' => cb_url_l('')),
+                array('@type' => 'ListItem', 'position' => 2, 'name' => cb_t('Work', 'Arbeiten'), 'item' => cb_url_l('portfolio')),
                 array('@type' => 'ListItem', 'position' => 3, 'name' => cb_project_name($page['project'])),
             ),
         );
@@ -287,18 +301,31 @@ function cb_render_sitemap()
 {
     header('Content-Type: application/xml; charset=utf-8');
     $theme_updated = gmdate('Y-m-d', filemtime(cb_theme_dir() . '/inc/projects.php'));
-    $urls = array('', 'about/', 'portfolio/', 'contact/');
-    echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-    echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
-    foreach ($urls as $u) {
-        echo '  <url><loc>' . esc_url(cb_url($u)) . '</loc><lastmod>' . $theme_updated . "</lastmod></url>\n";
+    $langs = cb_i18n_live() ? cb_langs() : array('en');
+
+    $entries = array();
+    foreach (array('', 'about', 'portfolio', 'contact') as $path) {
+        $entries[] = array($path, '');
     }
     foreach (cb_projects() as $p) {
-        echo '  <url><loc>' . esc_url(cb_project_url($p['slug'])) . '</loc><lastmod>' . $theme_updated . '</lastmod>';
-        if ($p['image']) {
-            echo '<image:image><image:loc>' . esc_url(cb_upload($p['image'])) . '</image:loc></image:image>';
+        $entries[] = array('all-projects/' . $p['slug'], $p['image'] ? cb_upload($p['image']) : '');
+    }
+
+    echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">' . "\n";
+    foreach ($entries as $entry) {
+        list($path, $image) = $entry;
+        $alternates = count($langs) > 1 ? cb_alternates($path) : array();
+        foreach ($langs as $lang) {
+            echo '  <url><loc>' . esc_url(cb_url_l($path, $lang)) . '</loc><lastmod>' . $theme_updated . '</lastmod>';
+            foreach ($alternates as $hl => $href) {
+                echo '<xhtml:link rel="alternate" hreflang="' . esc_attr($hl) . '" href="' . esc_url($href) . '"/>';
+            }
+            if ($image) {
+                echo '<image:image><image:loc>' . esc_url($image) . '</image:loc></image:image>';
+            }
+            echo "</url>\n";
         }
-        echo "</url>\n";
     }
     echo "</urlset>\n";
 }
@@ -318,7 +345,13 @@ function cb_render_llms()
     echo "## Pages\n\n";
     echo '- [About](' . cb_url('about/') . "): biography, education, awards and festival recognitions\n";
     echo '- [Work](' . cb_url('portfolio/') . "): all projects by category\n";
-    echo '- [Contact](' . cb_url('contact/') . "): agency and direct contact\n\n";
+    echo '- [Contact](' . cb_url('contact/') . "): agency and direct contact\n";
+    if (cb_i18n_live()) {
+        echo '- [Über mich (Deutsch)](' . cb_url_l('about', 'de') . "): Biografie und Auszeichnungen auf Deutsch\n";
+        echo '- [Arbeiten (Deutsch)](' . cb_url_l('portfolio', 'de') . "): Filmografie auf Deutsch\n";
+        echo '- [Kontakt (Deutsch)](' . cb_url_l('contact', 'de') . "): Agentur und Direktkontakt\n";
+    }
+    echo "\n";
     foreach ($site['categories'] as $key => $cat) {
         $list = cb_projects_in($key);
         if (!$list) {

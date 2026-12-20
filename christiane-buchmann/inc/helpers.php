@@ -200,7 +200,18 @@ function cb_url($path = '')
 
 function cb_project_url($slug)
 {
-    return cb_url('all-projects/' . $slug . '/');
+    return cb_url_l('all-projects/' . $slug);
+}
+
+/** Public URL of an internal path in the current (or given) language. */
+function cb_url_l($en_path = '', $lang = null)
+{
+    if (!function_exists('cb_localize_path')) {
+        $path = trim($en_path, '/');
+    } else {
+        $path = cb_localize_path($en_path, $lang === null ? cb_lang() : $lang);
+    }
+    return cb_url($path === '' ? '/' : $path . '/');
 }
 
 /** Prefer a sibling .avif when the client accepts it (JPEG/PNG kept as fallback). */

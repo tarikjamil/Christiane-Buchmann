@@ -12,6 +12,9 @@ $wf_page = isset($wf_pages[$page['template']]) ? $wf_pages[$page['template']] : 
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <?php if ($page['status'] === 200) : ?>
   <link rel="canonical" href="<?php echo esc_url($page['canonical']); ?>">
+  <?php if (cb_i18n_live()) : foreach (cb_alternates(cb_lang_en_path()) as $hl => $href) : ?>
+  <link rel="alternate" hreflang="<?php echo esc_attr($hl); ?>" href="<?php echo esc_url($href); ?>">
+  <?php endforeach; endif; ?>
   <?php endif; ?>
   <meta property="og:site_name" content="<?php echo esc_attr($site['full_name']); ?>">
   <meta property="og:locale" content="en_US">

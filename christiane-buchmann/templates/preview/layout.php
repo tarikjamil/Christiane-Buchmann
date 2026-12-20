@@ -9,10 +9,17 @@ $pv_locale = $pv_lang === 'de' ? 'de_DE' : 'en_US';
   <title><?php cb_e($page['title']); ?></title>
   <meta name="description" content="<?php echo esc_attr($page['description']); ?>">
   <meta name="robots" content="noindex, nofollow">
+<?php if ($page['status'] === 200) : ?>
+  <link rel="canonical" href="<?php echo esc_url($page['canonical']); ?>">
+<?php if (!empty($page['alternates'])) : foreach ($page['alternates'] as $hl => $href) : ?>
+  <link rel="alternate" hreflang="<?php echo esc_attr($hl); ?>" href="<?php echo esc_url($href); ?>">
+<?php endforeach; endif; ?>
+<?php endif; ?>
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <meta name="theme-color" content="#0a0a0a">
   <meta property="og:site_name" content="<?php echo esc_attr($site['full_name']); ?>">
   <meta property="og:locale" content="<?php echo esc_attr($pv_locale); ?>">
+  <meta property="og:locale:alternate" content="<?php echo esc_attr($pv_lang === 'de' ? 'en_US' : 'de_DE'); ?>">
   <meta property="og:type" content="<?php echo esc_attr($page['og_type']); ?>">
   <meta property="og:title" content="<?php echo esc_attr($page['title']); ?>">
   <meta property="og:description" content="<?php echo esc_attr($page['description']); ?>">
@@ -34,6 +41,9 @@ $pv_has_trailer = $page['template'] === 'project'
 if ($pv_has_trailer) :
 ?>
   <link rel="stylesheet" href="<?php echo esc_url(cb_asset('css/theme.css')); ?>">
+<?php endif; ?>
+<?php if (!empty($page['schema'])) : ?>
+  <script type="application/ld+json"><?php echo wp_json_encode($page['schema'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?></script>
 <?php endif; ?>
 </head>
 <body class="pv pv-page-<?php echo esc_attr($page['template']); ?>" data-pv-lang="<?php echo esc_attr($pv_lang); ?>">

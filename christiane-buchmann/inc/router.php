@@ -123,9 +123,22 @@ function cb_dispatch($path)
         return cb_preview_dispatch($sub);
     }
 
+    if (cb_i18n_live()) {
+        list($lang, $en_path) = cb_parse_lang_path($path);
+        if ($lang !== 'en') {
+            $localized = cb_localize_path($en_path, $lang);
+            if ($localized !== $path || !$has_slash) {
+                cb_redirect($localized . '/');
+            }
+            $path = $en_path;
+        }
+        cb_set_lang($lang, $en_path);
+    }
+
     $redirects = cb_redirects();
     if (isset($redirects[$path])) {
-        cb_redirect($redirects[$path]);
+        $target = cb_localize_path($redirects[$path], cb_lang());
+        cb_redirect($target === '' ? '' : $target . '/');
     }
 
     $pages = cb_pages();
