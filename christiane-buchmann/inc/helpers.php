@@ -329,6 +329,43 @@ function cb_img_attrs($path, $sizes = '100vw')
     return $attrs;
 }
 
+/**
+ * Festival logo for an award, matched on its title so awards edited in the CMS keep their logo.
+ * Width is sized for equal visual area across very wide and near-square marks.
+ */
+function cb_award_logo($title)
+{
+    $logos = array(
+        'camerimage'    => array('camerimage', 291 / 23),
+        'frauen'        => array('ifff', 1302 / 100.852),
+        'womens'        => array('ifff', 1302 / 100.852),
+        'clermont'      => array('clermont', 1760 / 436),
+        'mar del plata' => array('mardelplata', 567 / 112),
+        'lille'         => array('lille', 2064 / 1934),
+        'murnau'        => array('murnau', 1600 / 350),
+        'first steps'   => array('firststeps', 600 / 248),
+        'leiden'        => array('liff', 202.985 / 62.785),
+        'cannes'        => array('cannes', 117.9 / 64.8),
+    );
+    $haystack = strtolower((string) $title);
+    foreach ($logos as $needle => $logo) {
+        if (strpos($haystack, $needle) === false) {
+            continue;
+        }
+        $path = 'images/awards/' . $logo[0] . '.svg';
+        if (!is_file(cb_theme_dir() . '/' . $path)) {
+            return null;
+        }
+        $width = (int) min(260, round(sqrt(7500 * $logo[1])));
+        return array(
+            'src'    => cb_asset($path, false),
+            'width'  => $width,
+            'height' => (int) round($width / $logo[1]),
+        );
+    }
+    return null;
+}
+
 function cb_upload($path)
 {
     if ($path === '') {

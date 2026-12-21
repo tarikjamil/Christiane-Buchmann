@@ -15,8 +15,12 @@ if (!function_exists('pv_render_award_item')) :
 function pv_render_award_item($award)
 {
     $label = cb_t($award['label'], isset($award['label_de']) ? $award['label_de'] : null);
+    $logo = cb_award_logo($award['title']);
     ?>
   <article class="pv-areviews__item">
+    <?php if ($logo) : ?>
+    <img class="pv-areviews__logo" src="<?php echo esc_url($logo['src']); ?>" width="<?php echo (int) $logo['width']; ?>" height="<?php echo (int) $logo['height']; ?>" alt="" loading="lazy" decoding="async">
+    <?php else : ?>
     <svg class="pv-areviews__laurel" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false">
       <path fill="none" stroke="currentColor" stroke-width="1.5" d="M32 58 C22 48 14 38 14 28 C14 18 22 12 32 18 C42 12 50 18 50 28 C50 38 42 48 32 58 Z"/>
       <path fill="none" stroke="currentColor" stroke-width="1.2" d="M32 18 V52"/>
@@ -24,6 +28,7 @@ function pv_render_award_item($award)
       <path fill="none" stroke="currentColor" stroke-width="1.2" d="M20 34 C25 36 28 39 32 42 C36 39 39 36 44 34"/>
       <path fill="none" stroke="currentColor" stroke-width="1.2" d="M19 42 C25 44 28 46 32 49 C36 46 39 44 45 42"/>
     </svg>
+    <?php endif; ?>
     <p class="pv-areviews__label"><?php cb_e($label); ?></p>
     <h3 class="pv-areviews__fest"><?php cb_e($award['title']); ?></h3>
     <?php if (!empty($award['detail'])) : ?>

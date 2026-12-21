@@ -2333,6 +2333,13 @@ html.pv-lb-open {
   margin-bottom: 0.15rem;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
 }
+.pv-areviews__logo {
+  display: block;
+  max-width: 90%;
+  height: auto;
+  margin-bottom: 0.35rem;
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.3));
+}
 .pv-areviews__label {
   margin: 0;
   font-size: 0.62rem;
