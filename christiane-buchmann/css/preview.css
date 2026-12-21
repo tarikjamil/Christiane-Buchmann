@@ -2335,6 +2335,7 @@ html.pv-lb-open {
 }
 .pv-areviews__logo {
   display: block;
+  width: var(--pv-logo-w, auto);
   max-width: 90%;
   height: auto;
   margin-bottom: 0.35rem;
@@ -2380,6 +2381,41 @@ html.pv-lb-open {
 }
 .pv-areviews__track--down.is-ready {
   animation: pv-awards-loop-down var(--pv-awards-duration, 23s) linear infinite;
+}
+@media (max-width: 699px) {
+  .pv-areviews__clip {
+    aspect-ratio: 4 / 5;
+  }
+  .pv-areviews__viewport {
+    inset: 9% 5%;
+  }
+  .pv-areviews__cols {
+    gap: 0.75rem;
+  }
+  .pv-areviews__group {
+    gap: 2.25rem;
+  }
+  .pv-areviews__item {
+    gap: 0.45rem;
+  }
+  .pv-areviews__logo {
+    width: calc(var(--pv-logo-w, 100px) * 0.62);
+    max-width: 100%;
+    margin-bottom: 0.2rem;
+  }
+  .pv-areviews__label {
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+  }
+  .pv-areviews__fest {
+    max-width: 100%;
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+  }
+  .pv-areviews__film {
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .pv-areviews__track.is-ready { animation: none; }
